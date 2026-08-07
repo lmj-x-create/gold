@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金 & 宏观核心监控面板</title>
+    <!-- 引入 ECharts 图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #f0b90b;
+            margin: 0;
+            font-size: 24px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .card-title {
+            font-size: 14px;
+            color: #8b949e;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+        .widget-container {
+            height: 350px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>黄金 & 宏观核心监控大屏</h1>
+        <p style="color: #8b949e; font-size: 12px;">Real-time Gold & Macro Intelligence Dashboard</p>
+    </div>
+
+    <div class="grid-container">
+        <!-- 核心数据卡片 -->
+        <div class="card">
+            <div class="card-title">CME FedWatch 下次会议降息预期</div>
+            <div class="metric-value" id="fed-prob" style="color: #3fb950;">67.5%</div>
+            <p style="font-size: 12px; color: #8b949e; margin-top: 5px;">基准利率维持或下调概率</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">SPDR 黄金 ETF (GLD) 持仓总量</div>
+            <div class="metric-value" id="etf-holding" style="color: #f0b90b;">856.42 吨</div>
+            <p style="font-size: 12px; color: #8b949e; margin-top: 5px;">较上一交易日: <span style="color:#3fb950;">+2.15 吨</span></p>
+        </div>
+
+        <!-- TradingView 实时美元指数 DXY 走势图 -->
+        <div class="card" style="grid-column: span 2;">
+            <div class="card-title">美元指数 (DXY) 实时走势</div>
+            <div class="widget-container" id="dxy-widget">
+                <!-- TradingView Widget BEGIN -->
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                  <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                  {
+                  "autosize": true,
+                  "symbol": "CAPITALCOM:DXY",
+                  "interval": "D",
+                  "timezone": "Etc/UTC",
+                  "theme": "dark",
+                  "style": "1",
+                  "locale": "zh_CN",
+                  "backgroundColor": "rgba(22, 27, 34, 1)",
+                  "hide_top_toolbar": true,
+                  "allow_symbol_change": false,
+                  "save_image": false,
+                  "calendar": false
+                }
+                  </script>
+                </div>
+                <!-- TradingView Widget END -->
+            </div>
+        </div>
+
+        <!-- TradingView 实时美债10年期收益率走势图 -->
+        <div class="card" style="grid-column: span 2;">
+            <div class="card-title">美国 10 年期国债收益率 (US10Y)</div>
+            <div class="widget-container" id="us10y-widget">
+                <!-- TradingView Widget BEGIN -->
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                  <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                  {
+                  "autosize": true,
+                  "symbol": "TVC:US10Y",
+                  "interval": "D",
+                  "timezone": "Etc/UTC",
+                  "theme": "dark",
+                  "style": "1",
+                  "locale": "zh_CN",
+                  "backgroundColor": "rgba(22, 27, 34, 1)",
+                  "hide_top_toolbar": true,
+                  "allow_symbol_change": false,
+                  "save_image": false,
+                  "calendar": false
+                }
+                  </script>
+                </div>
+                <!-- TradingView Widget END -->
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
